@@ -2,50 +2,36 @@
 
 ## 概要
 
-ビルド工程のない静的サイト。GitHub Pages がリポジトリのファイルをそのまま配信する。
-
-```
-ブラウザ
- ├─ index.html ─────────── 全コンテンツ（1ページ・5セクション）
- ├─ css/style.css ──────── デザイントークン（:root）＋全スタイル
- ├─ js/script.js ───────── 通常スクリプト：ナビ・スクロール・フォーム・演出
- ├─ js/ink-background.js ─ ESモジュール：ヒーローの水墨インク（WebGL）
- │     └─ three@0.160.0 ── import map 経由で jsDelivr CDN から読み込む
- ├─ Google Fonts ───────── Noto Sans JP（本文）／ Yuji Syuku（見出し）
- └─ assets/images/ ─────── パンダ.png（アバター）、GitHub アイコン
-```
-
-## ファイルの責務
+ビルド工程のない静的サイト。GitHub Pages がリポジトリのファイルをそのまま配信する。外部から読み込むのは Google Fonts だけ。
 
 | ファイル | 責務 |
 |---|---|
 | `index.html` | 内容の唯一の置き場所。文言・経歴を変えるときはここだけを編集する |
-| `css/style.css` | `:root` のカスタムプロパティが色・文字サイズ・余白・角丸の唯一の情報源。BEM 命名 |
-| `js/script.js` | DOM 操作。モバイルナビ開閉、スムーススクロール（ページ内リンク全般）、アクティブリンク、フェードイン（IntersectionObserver）、フォームから `mailto:` への変換、タイピング演出、フッターの年表示。演出は `prefers-reduced-motion` のとき止める |
-| `js/ink-background.js` | three.js で全画面クアッドを描き、フラグメントシェーダーで墨のにじみを表現する |
+| `css/style.css` | 色と書体のカスタムプロパティ（`:root`）と全スタイル |
+| `js/script.js` | 背景の山並み（WebGL）と、経歴の絵巻の横移動 |
+| `assets/images/` | 作品の画像（`works/`）、背景の静止画、共有用画像、favicon |
 
-## 水墨インク背景（`ink-background.js`）
+## 背景の山並み
 
-- **起動条件**：`prefers-reduced-motion`、タッチ主体（`pointer: coarse`）、768px 未満、Save-Data、`deviceMemory <= 2` のどれかに当てはまる場合は起動しない。WebGL の初期化に失敗した場合も静かに諦める。
-- **フォールバック**：`.hero__ink-fallback`（CSS と SVG の静止インク）が常に下に敷かれている。起動に成功すると `.hero.ink-live` が付き、静止インクがフェードアウトする。
-- **色**：CSS 変数 `--bg-primary`／`--text-primary`／`--primary-color` を実行時に読み込む。トークンを変えれば背景の色も追従する。
-- **負荷対策**：DPR の上限 1.5、描画は 30fps、ヒーローが画面外またはタブが非表示のときはループを止める。墨だまりは最大16個のリングバッファ。
-- **描画方式**：流体シミュレーションではなく、単一パスでの近似（墨だまりの半径を時間で広げ、FBM ノイズとドメインワーピングで縁をにじませる）。
+- 画面いっぱいの `canvas#land` を固定し、フラグメントシェーダーで6層の稜線を描く。ライブラリは使わない。
+- スクロール位置から3つの値を決める。`X` は横の位置、`M` は霞の濃さ、`L` は山の低さ。
+- 止まっている間は毎秒12回まで描く。スマートフォン、動きを減らす設定、山が霞んでいる場面では、止まっている間は描き直さない。
+- WebGL が使えないとき、または省データ設定のときは、`canvas` の CSS 背景（`ink-still.webp`）が見える。WebGL が動くと `html` に `.ink-live` が付く。付いていない間は、本文の下に紙色を重ねて読みやすくする。
 
-## イベントの流れ（`script.js`）
+## 経歴の絵巻
 
-- `DOMContentLoaded` でフェードイン監視、タイピング演出、各リスナーを登録する。
-- `scroll`（passive）：トップへ戻るボタン、アクティブリンク、ヘッダーの影（`.header.scrolled`）を更新する。
-- `href="#..."` のリンクはすべて `preventDefault` したうえで、ヘッダーの高さを差し引いた位置へ `scrollTo` する。
-- フォーム送信は `mailto:` を組み立てて開くだけ。必須・形式のチェックは HTML の `required`／`type="email"` に任せる。
+- 基本のスタイルは縦に積む形。`html.js`、821px 以上、動きを減らす設定なし、の3つがそろうと横に流れる。
+- `.scroll` の高さぶんスクロールする間、`.stage` を画面に固定し、`.track` を `translateX` で動かす。
+- 項目を増やしたら、`.js .scroll` の `height` で進む速さを調整する。
 
-## 既知の技術的負債
+## セキュリティ
 
-| 箇所 | 内容 | 対応案 |
-|---|---|---|
-| `style.css`／`index.html` | 768px 以下のレイアウト、ナビ、ハンバーガーの `<button>` 化 | `feature/responsive` で対応 |
-| `README.md`／`FILE_STRUCTURE.md` | FILE_STRUCTURE.md が旧デザイン（コーラル配色）のまま | 本書に統合するか更新する |
+`index.html` の meta で CSP を指定している。インラインの `<script>`、`<style>`、`style` 属性は動かないため、必ず外部ファイルに書く。
+
+## 共有用画像の作り直し
+
+冒頭の文言を変えたら、幅1200px・高さ630px で冒頭を撮影し、`assets/images/ogp.jpg` を差し替える。
 
 ## デプロイ
 
-`main` ブランチを GitHub Pages で公開する。相対パスで参照しているため、サブパス（`/<repo>/`）配信でも動く。ローカルでは `python3 -m http.server 8000` で確認できる（ES モジュールと import map は `file://` だと動かない場合がある）。
+`main` ブランチを GitHub Pages で公開する。相対パスで参照しているため、サブパス（`/<repo>/`）配信でも動く。ローカルでは `python3 -m http.server 8000` で確認する。
