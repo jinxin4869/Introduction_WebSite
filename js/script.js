@@ -12,7 +12,8 @@
     const vh = innerHeight, r = scroll.getBoundingClientRect();
     const flat = small.matches || reduce.matches;
     const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
-    if (!flat) track.style.transform = `translateX(${p * (track.offsetWidth - innerWidth)}px)`;
+    // 縦積みのときは、広い画面で付けた横移動を消す
+    track.style.transform = flat ? '' : `translateX(${p * (track.offsetWidth - innerWidth)}px)`;
     pan = flat ? scrollY / vh * .25 : Math.min(scrollY, vh) / vh * .3 + p * 4.2;
     low = Math.min(1, Math.max(0, 1 - r.top / vh));
     const w = 1 - works.getBoundingClientRect().top / vh;
@@ -31,7 +32,7 @@
     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
     float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
     void main(){
-      vec2 u=gl_FragCoord.xy/R.y;float asp=R.x/R.y;
+      vec2 u=gl_FragCoord.xy/R.y;
       vec3 paper=vec3(.902,.906,.894);
       float grain=fb(u*vec2(90.,260.))*.5+n(u*700.)*.5;
       vec3 c=paper-(grain-.5)*.035;
@@ -73,7 +74,6 @@
       document.documentElement.classList.add('ink-live');
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p');
       const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const U = Object.fromEntries(['R', 'X', 'M', 'L', 'T'].map(k => [k, gl.getUniformLocation(pr, k)]));
       draw = t => {
