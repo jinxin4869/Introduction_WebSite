@@ -1,223 +1,103 @@
-// ===== DOM ELEMENTS（DOM要素の取得） =====
-// HTMLから必要な要素を取得し、変数に格納
-const navToggle = document.getElementById('nav-toggle');     // ハンバーガーメニューボタン
-const navMenu = document.getElementById('nav-menu');         // ナビゲーションメニュー
-const navLinks = document.querySelectorAll('.nav__link');    // すべてのナビゲーションリンク
-const scrollTopBtn = document.getElementById('scroll-top');  // スクロールトップボタン
-const contactForm = document.getElementById('contact-form'); // お問い合わせフォーム
-const sections = document.querySelectorAll('section[id]');   // ID付きのセクション要素
+// 水墨の背景と、横に流れる経歴の絵巻を動かす。
+// JS や WebGL が使えない環境では、CSS の静止画と縦積みの経歴がそのまま表示される。
+(() => {
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:820px)');
+  const scroll = document.querySelector('.scroll'), track = document.querySelector('.track');
+  const works = document.querySelector('.works'), next = document.querySelector('.next'), cv = document.getElementById('land');
+  let pan = 0, mist = 0, low = 0;
 
-// 「視差効果を減らす」設定。オンなら演出系（タイピング・フェードイン）を行わない
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // スクロール量から、絵巻の位置・霞の濃さ・山の高さを決める
+  function read() {
+    const vh = innerHeight, r = scroll.getBoundingClientRect();
+    const flat = small.matches || reduce.matches;
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    if (!flat) track.style.transform = `translateX(${p * (track.offsetWidth - innerWidth)}px)`;
+    pan = flat ? scrollY / vh * .25 : Math.min(scrollY, vh) / vh * .3 + p * 4.2;
+    low = Math.min(1, Math.max(0, 1 - r.top / vh));
+    const w = 1 - works.getBoundingClientRect().top / vh;
+    // 最後の「これから」で、霞が晴れて山がもう一度あらわれる
+    const clear = Math.min(1, Math.max(0, 1 - next.getBoundingClientRect().top / vh));
+    mist = Math.min(1, Math.max(0, flat ? low * .8 : w)) * (flat ? 1 : 1 - clear);
+  }
 
-// 連絡先（フォームの送信先）
-const CONTACT_EMAIL = 'jinxin10244869@gmail.com';
-
-// ===== MOBILE NAVIGATION（モバイルナビゲーション） =====
-// ハンバーガーメニューの開閉機能
-function toggleMobileNav() {
-    setMobileNav(!navMenu.classList.contains('show'));
-}
-
-// モバイルナビゲーションを閉じる
-function closeMobileNav() {
-    setMobileNav(false);
-}
-
-// 開閉状態を見た目・スクリーンリーダー・スクロールロックに一括反映
-function setMobileNav(open) {
-    navMenu.classList.toggle('show', open);          // メニューの表示/非表示
-    navToggle.classList.toggle('active', open);      // ハンバーガー ⇔ ×
-    navToggle.setAttribute('aria-expanded', open);
-    navToggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
-    // メニューが開いている間はページスクロールを無効化
-    document.body.style.overflow = open ? 'hidden' : '';
-}
-
-// ===== SMOOTH SCROLLING（スムーススクロール） =====
-// ナビゲーションリンククリック時の滑らかなスクロール機能
-function smoothScroll(targetId) {
-    const targetElement = document.querySelector(targetId); // ターゲット要素を取得
-    if (targetElement) {
-        const headerHeight = document.querySelector('.header').offsetHeight; // ヘッダー高さを取得
-        const targetPosition = targetElement.offsetTop - headerHeight;       // スクロール位置計算
-
-        window.scrollTo({
-            top: targetPosition,
-            behavior: prefersReducedMotion ? 'auto' : 'smooth'
-        });
+  const save = navigator.connection && navigator.connection.saveData;
+  const gl = !save && cv.getContext('webgl', { antialias: false, alpha: true });
+  let draw = () => {};
+  if (gl) {
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision highp float;uniform vec2 R;uniform float X,M,L,T;
+    float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+    float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
+    void main(){
+      vec2 u=gl_FragCoord.xy/R.y;float asp=R.x/R.y;
+      vec3 paper=vec3(.902,.906,.894);
+      float grain=fb(u*vec2(90.,260.))*.5+n(u*700.)*.5;
+      vec3 c=paper-(grain-.5)*.035;
+      // 遠景の淡い墨だまり
+      c-=.11*smoothstep(.5,.85,fb(u*1.4+vec2(X*-.05,3.+T*.012)))*(1.-M);
+      for(int i=0;i<6;i++){
+        float k=float(i)/5.;
+        float px=(u.x-X*mix(.12,1.,k*k))*mix(1.5,1.05,k)+float(i)*17.3+40.;
+        float ridge=n(vec2(px*1.9,float(i)*3.1));
+        ridge=pow(ridge,1.7)*.72+fb(vec2(px*3.3,float(i)))*.34;
+        ridge+=(fb(vec2(px*17.,float(i)*5.))-.5)*.10;
+        float base=mix(.34,-.13,k), amp=mix(.52,.40,k);
+        float top=(base+amp*ridge)*mix(1.,.66,L);
+        top+=(n(u*vec2(160.,120.)+float(i))-.5)*.012;
+        float d=top-u.y;
+        float in_=smoothstep(0.,mix(.02,.006,k),d);
+        // 皴（しわ）: 斜面に沿った渇筆
+        float slope=fb(vec2(px*9.+d*5.,d*22.+float(i)*4.));
+        float dry=smoothstep(.42,.72,fb(vec2(px*34.-d*13.,d*9.)));
+        float body=exp(-d*mix(8.5,4.2,k));
+        float edge=exp(-d*mix(70.,48.,k));
+        float ink=mix(.20,.95,k*k)*body*(.45+.75*slope)*(.70+.45*dry)+edge*mix(.10,.42,k);
+        ink*=1.-M*mix(.72,.93,k);
+        float veil=in_*mix(.92,.97,k);
+        c=mix(c,paper-(grain-.5)*.035,veil);
+        c=mix(c,vec3(.050,.058,.064),clamp(ink,0.,.97)*in_);
+      }
+      // 川霧
+      float fog=smoothstep(.20,.0,u.y)*(.55+.45*fb(vec2(u.x*2.4-X+T*.02,u.y*7.)));
+      c=mix(c,paper,fog*mix(.35,.93,L));
+      float w=smoothstep(.60,.74,fb(vec2((u.x-X)*3.,u.y*64.)))*smoothstep(.15,.06,u.y)*L*(1.-M);
+      c-=w*.26;
+      gl_FragColor=vec4(c,1.);}`;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      gl.useProgram(pr);
+      document.documentElement.classList.add('ink-live');
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p');
+      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = Object.fromEntries(['R', 'X', 'M', 'L', 'T'].map(k => [k, gl.getUniformLocation(pr, k)]));
+      draw = t => {
+        const s = small.matches ? 1 : Math.min(1, 1200 / innerWidth), w = cv.clientWidth * s | 0, h = cv.clientHeight * s | 0;
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+        gl.uniform2f(U.R, w, h); gl.uniform1f(U.X, sx); gl.uniform1f(U.M, sm); gl.uniform1f(U.L, sl); gl.uniform1f(U.T, t);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
     }
-}
-
-// ===== SCROLL TO TOP BUTTON（トップに戻るボタン） =====
-// スクロール位置に応じてボタンの表示/非表示を制御
-function toggleScrollTopButton() {
-    scrollTopBtn.classList.toggle('show', window.scrollY > 300); // 300px以上スクロールで表示
-}
-
-// ページトップに滑らかにスクロール
-function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-}
-
-// ===== ACTIVE NAVIGATION LINK（アクティブナビゲーション） =====
-// 現在表示中のセクションに対応するナビゲーションリンクをハイライト
-function updateActiveNavLink() {
-    const scrollPos = window.scrollY + 100; // スクロール位置（少しオフセット）
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
-        const sectionId = section.getAttribute('id');
-
-        // 現在のスクロール位置がセクション内にある場合、対応するリンクだけを active に
-        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-            navLinks.forEach(link => {
-                const isCurrent = link.getAttribute('href') === `#${sectionId}`;
-                link.classList.toggle('active', isCurrent);
-                if (isCurrent) {
-                    link.setAttribute('aria-current', 'true');
-                } else {
-                    link.removeAttribute('aria-current');
-                }
-            });
-        }
-    });
-}
-
-// ===== INTERSECTION OBSERVER FOR ANIMATIONS（交差監視によるアニメーション） =====
-// 要素が画面に入ったときにフェードインアニメーションを実行
-function createObserver() {
-    if (prefersReducedMotion) return; // 動きを減らす設定では最初から表示したまま
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                observer.unobserve(entry.target); // 一度表示したら監視をやめる
-            }
-        });
-    }, {
-        threshold: 0.1,                    // 要素の10%が見えたらトリガー
-        rootMargin: '0px 0px -50px 0px'    // 下マージンで早めに発動
-    });
-
-    // アニメーション対象要素を選択し、初期状態を設定して監視開始
-    document.querySelectorAll('.stat, .timeline__item, .experience__item, .contact__detail').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-        observer.observe(el);
-    });
-}
-
-// ===== CONTACT FORM HANDLING（お問い合わせフォーム処理） =====
-// 静的サイト（GitHub Pages）のためサーバー送信はしない。
-// 入力内容を差し込んだメール作成画面（mailto:）を開き、実際の送信は閲覧者のメールアプリで行う。
-// 必須・メール形式のチェックはHTMLの required / type="email" に任せる。
-function handleContactForm(e) {
-    e.preventDefault();
-
-    const formData = new FormData(contactForm);
-    const subject = formData.get('subject');
-    const body = `${formData.get('message')}\n\n--\n${formData.get('name')}\n${formData.get('email')}`;
-
-    window.location.href =
-        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
-// ===== HEADER SCROLL EFFECT（ヘッダースクロール効果） =====
-// スクロール時にヘッダーへ影を付ける（見た目はCSSの .header.scrolled 側）
-function handleHeaderScroll() {
-    document.querySelector('.header').classList.toggle('scrolled', window.scrollY > 50);
-}
-
-// ===== TYPING ANIMATION（タイピングアニメーション） =====
-// ヒーローセクションの名前部分にタイプライター効果を追加
-function initTypingAnimation() {
-    const typingElement = document.querySelector('.hero__name');
-    if (!typingElement || prefersReducedMotion) return;
-
-    // 打ち込み中も見出し全体が正しく読み上げられるよう、完成形の文言を固定しておく
-    const title = typingElement.closest('h1');
-    title.setAttribute('aria-label', title.textContent.replace(/\s+/g, ' ').trim());
-
-    const text = typingElement.textContent;  // 元のテキストを取得
-    typingElement.textContent = '';
-    typingElement.classList.add('is-typing'); // カーソル表示（CSS）
-
-    let i = 0;
-    const typeWriter = () => {
-        if (i < text.length) {
-            typingElement.textContent += text.charAt(i); // 1文字ずつ追加
-            i++;
-            setTimeout(typeWriter, 100); // 100ms間隔で次の文字
-        } else {
-            // タイピング完了後、カーソルを削除
-            setTimeout(() => typingElement.classList.remove('is-typing'), 1000);
-        }
-    };
-
-    // 少し間を置いてから開始（名前が空の時間を短くするため 400ms）
-    setTimeout(typeWriter, 400);
-}
-
-// ===== EVENT LISTENERS（イベントリスナーの設定） =====
-// DOM読み込み完了後に実行される初期化処理
-document.addEventListener('DOMContentLoaded', () => {
-    createObserver();        // 交差監視オブザーバー初期化
-    initTypingAnimation();   // タイピングアニメーション初期化
-
-    // フッターの著作権表示年を自動更新
-    const footerYear = document.getElementById('footer-year');
-    if (footerYear) {
-        footerYear.textContent = new Date().getFullYear();
-    }
-
-    // ===== ナビゲーション関連イベント =====
-    navToggle.addEventListener('click', toggleMobileNav);
-
-    // ページ内リンク（ナビ・ヒーローのボタン）はヘッダー分をずらしてスクロール
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            smoothScroll(link.getAttribute('href'));
-            closeMobileNav();
-        });
-    });
-
-    // ===== スクロール関連イベント =====
-    window.addEventListener('scroll', () => {
-        toggleScrollTopButton();  // スクロールトップボタンの表示制御
-        updateActiveNavLink();    // アクティブナビゲーションリンクの更新
-        handleHeaderScroll();     // ヘッダーの見た目変更
-    }, { passive: true });
-
-    scrollTopBtn.addEventListener('click', scrollToTop);
-    contactForm.addEventListener('submit', handleContactForm);
-
-    // Escキー押下でモバイルメニューを閉じる
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            closeMobileNav();
-        }
-    });
-
-    // デスクトップサイズになったらモバイルメニューを自動で閉じる
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 768) {
-            closeMobileNav();
-        }
-    });
-});
-
-// ===== CONSOLE MESSAGE（コンソールメッセージ） =====
-// 開発者向けの情報表示
-console.log(`
-🎨 ポートフォリオサイト by 陳 錦鑫 (Jinxin Chen)
-📧 お問い合わせ: ${CONTACT_EMAIL}
-🚀 Built with HTML, CSS, and JavaScript
-
-Thanks for visiting!
-`);
+  }
+  let sx = 0, sm = 0, sl = 0, last = 0, dirty = true;
+  read(); sx = pan; sm = mist; sl = low;
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
+    const e = reduce.matches ? 1 : .14;
+    const moving = Math.abs(pan - sx) + Math.abs(mist - sm) + Math.abs(low - sl) > .0008;
+    // 止まっている間は毎秒12回まで。スマホと、霞で山が薄い場面では描き直さない
+    if (!moving && !dirty && (reduce.matches || small.matches || sm > .9 || t - last < 83)) return;
+    sx += (pan - sx) * e; sm += (mist - sm) * e; sl += (low - sl) * e;
+    draw(reduce.matches || small.matches ? 0 : t / 1000); last = t; dirty = false;
+  }
+  addEventListener('scroll', read, { passive: true });
+  addEventListener('resize', () => { read(); dirty = true; });
+  document.fonts.ready.then(read);
+  requestAnimationFrame(frame);
+})();

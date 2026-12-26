@@ -1,579 +1,95 @@
 <!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <!-- 文字エンコーディングを UTF-8 に設定 -->
-    <meta charset="UTF-8" />
-    <!-- 読み込み元の制限（GitHub Pages はヘッダを設定できないため meta で指定する） -->
-    <!-- sha256 は下部のインライン import map のハッシュ。import map を書き換えたら再計算する -->
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-olOhpqGWneJ9xkf+f7FeR2OdSpIckN16TkBHBSqh76c='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
-    />
-    <!-- 外部サイトへ送る Referer をオリジンだけにする -->
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <!-- レスポンシブデザインのためのビューポート設定 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- ページタイトル（ブラウザタブに表示） -->
-    <title>陳 錦鑫 - ポートフォリオ</title>
-    <!-- SEO対策のためのページ説明文 -->
-    <meta
-      name="description"
-      content="陳 錦鑫（Jinxin Chen）のポートフォリオサイト。Webエンジニアとしての経歴、スキル、プロジェクトをご紹介します。"
-    />
-    <!-- リンク共有時のプレビュー（OGP）。og:url / og:image は公開URLに合わせて絶対パスで記述 -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="陳 錦鑫 - ポートフォリオ" />
-    <meta
-      property="og:description"
-      content="Webエンジニア 陳 錦鑫（Jinxin Chen）の自己紹介。経歴・スキル・個人開発をご紹介します。"
-    />
-    <meta property="og:url" content="https://jinxin4869.github.io/Introduction_WebSite/" />
-    <meta
-      property="og:image"
-      content="https://jinxin4869.github.io/Introduction_WebSite/assets/images/%E3%83%91%E3%83%B3%E3%83%80.png"
-    />
-    <meta property="og:locale" content="ja_JP" />
-    <meta name="twitter:card" content="summary" />
-    <!-- ファビコン（落款の「陳」）とブラウザUIの色 -->
-    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f5f1e6" />
-    <!-- メインCSSファイルの読み込み -->
-    <link rel="stylesheet" href="css/style.css" />
-    <!-- Google Fontsの事前接続（パフォーマンス向上） -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- 日本語フォント「Noto Sans JP」（本文）と「Yuji Syuku」（見出し・筆致）の読み込み -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Yuji+Syuku&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <!-- ===== ヘッダー（固定ナビゲーション） ===== -->
-    <header class="header">
-      <!-- ナビゲーションバー -->
-      <nav class="nav">
-        <!-- ナビゲーションコンテナ（最大幅制限とセンタリング） -->
-        <div class="nav__container">
-          <!-- ロゴ部分 -->
-          <div class="nav__logo">
-            <a href="#home" class="nav__logo-link">Jinxin Chen</a>
-          </div>
-          <!-- メインナビゲーションメニュー（モバイルでは隠れる） -->
-          <div class="nav__menu" id="nav-menu">
-            <ul class="nav__list">
-              <!-- 各セクションへのリンク -->
-              <li class="nav__item">
-                <a href="#home" class="nav__link">ホーム</a>
-              </li>
-              <li class="nav__item">
-                <a href="#about" class="nav__link">自己紹介</a>
-              </li>
-              <li class="nav__item">
-                <a href="#skills" class="nav__link">スキル</a>
-              </li>
-              <li class="nav__item">
-                <a href="#experience" class="nav__link">経歴</a>
-              </li>
-              <li class="nav__item">
-                <a href="#contact" class="nav__link">お問い合わせ</a>
-              </li>
-            </ul>
-          </div>
-          <!-- ハンバーガーメニューボタン（モバイル専用） -->
-          <button
-            type="button"
-            class="nav__toggle"
-            id="nav-toggle"
-            aria-label="メニューを開く"
-            aria-expanded="false"
-            aria-controls="nav-menu"
-          >
-            <span class="nav__toggle-line"></span>
-            <span class="nav__toggle-line"></span>
-            <span class="nav__toggle-line"></span>
-          </button>
-        </div>
-      </nav>
-    </header>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 読み込み元の制限（GitHub Pages はヘッダを設定できないため meta で指定する） -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>陳 錦鑫 - ポートフォリオ</title>
+<meta name="description" content="Webエンジニア 陳 錦鑫（Jinxin Chen）の自己紹介サイト。経歴、個人開発の作品、大学院での翻訳の研究を紹介します。">
+<!-- リンク共有時のプレビュー（OGP）。公開URLに合わせて絶対パスで書く -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="陳 錦鑫 - ポートフォリオ">
+<meta property="og:description" content="Webエンジニア 陳 錦鑫（Jinxin Chen）の自己紹介サイト。経歴、個人開発の作品、大学院での翻訳の研究を紹介します。">
+<meta property="og:url" content="https://jinxin4869.github.io/Introduction_WebSite/">
+<meta property="og:image" content="https://jinxin4869.github.io/Introduction_WebSite/assets/images/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="水墨の山並みに、筆文字で陳 錦鑫と書かれた画像">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6e7e4">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Zen+Old+Mincho:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#career">本文へ移動</a>
+<canvas id="land" aria-hidden="true"></canvas>
+<nav aria-label="メイン"><a href="#career">経歴</a><a href="#works">作品</a><a href="#study">研究</a><a href="#about">人となり</a><a href="#next">これから</a><a href="#contact">連絡</a></nav>
 
-    <!-- ===== メインコンテンツ ===== -->
-    <main class="main">
-      <!-- ===== ヒーローセクション（トップページ） ===== -->
-      <section id="home" class="hero">
-        <!-- 静止インク（フォールバック）。WebGLが動かない環境（モバイル・省データ等）でも
-             水墨のヒーローに見せるためのCSS/SVG背景。WebGL起動時はJSが .ink-live を付けて隠す。 -->
-        <div class="hero__ink-fallback" aria-hidden="true"></div>
-        <!-- 水墨インク背景（three.js / WebGL）。非対応・低スペック環境ではJS側で起動せず、
-             上の静止インクがそのまま見える。装飾目的のためスクリーンリーダーからは隠す。 -->
-        <canvas id="hero-ink" class="hero__ink" aria-hidden="true"></canvas>
-        <div class="hero__container">
-          <div class="hero__content">
-            <!-- 左側：テキストコンテンツ -->
-            <div class="hero__text">
-              <!-- 挨拶文 -->
-              <span class="hero__greeting">こんにちは、</span>
-              <!-- メインタイトル（名前部分はJavaScriptでタイピングアニメーション） -->
-              <h1 class="hero__title">
-                私は<span class="hero__name">陳 錦鑫</span>です
-              </h1>
-              <!-- 職業・肩書き -->
-              <h2 class="hero__subtitle">
-                Webエンジニアとして働いています。
-              </h2>
-              <!-- 自己紹介文 -->
-              <p class="hero__description">
-                現在は株式会社Xincereで、Ruby on RailsからNext.js／TypeScriptへの移行プロジェクトに携わっています。
-                日々学び続けながら、ユーザー体験を重視したWebアプリケーション開発に取り組んでいます。
-              </p>
-              <!-- CTA（Call To Action）ボタン -->
-              <div class="hero__buttons">
-                <a href="#experience" class="btn btn--primary">経歴を見る</a>
-                <a href="#contact" class="btn btn--secondary">お問い合わせ</a>
-              </div>
-            </div>
-            <!-- 右側：プロフィール画像エリア -->
-            <div class="hero__image">
-              <!-- プレースホルダー画像（実際の写真に置き換え可能） -->
-              <div class="hero__image-placeholder">
-                <div class="hero__avatar">
-                  <img
-                    src="assets/images/パンダ.png"
-                    alt="プロフィール画像"
-                    class="hero__avatar-img"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<main>
+<section class="hero">
+  <h1 class="name" aria-label="陳 錦鑫"><span aria-hidden="true">陳</span><span aria-hidden="true">錦</span><span class="kin" aria-hidden="true"><i>金</i><i>金</i><i>金</i></span></h1>
+  <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><filter id="r"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter><g filter="url(#r)"><rect x="6" y="6" width="88" height="88" rx="4" fill="#b5301c"/><text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-size="66" fill="#e6e7e4" font-family="Yuji Boku">陳</text></g></svg>
+  <div class="intro">
+    <p>Webエンジニア。<br>働きながら学び、つくる。</p>
+    <p>株式会社Xincereで、Webエンジニアとして働いています。2026年9月に、大学院で人工知能の修士課程を修了しました。</p>
+  </div>
+</section>
 
-      <!-- ===== 自己紹介セクション ===== -->
-      <section id="about" class="about">
-        <!-- 落款（朱印） -->
-        <svg class="seal" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-          <filter id="seal-rough-1"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
-          <rect x="8" y="8" width="84" height="84" rx="5" fill="#b3402c" filter="url(#seal-rough-1)"/>
-          <text class="seal__char" x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="60" fill="#faf7f0">陳</text>
-        </svg>
-        <div class="container">
-          <!-- セクションヘッダー -->
-          <div class="section__header">
-            <h2 class="section__title">自己紹介</h2>
-            <p class="section__subtitle">About Me</p>
-          </div>
-          <div class="about__content">
-            <!-- 左側：詳細な自己紹介テキスト -->
-            <div class="about__text">
-              <h3 class="about__heading">プロフィール</h3>
-              <!-- 自己紹介文 -->
-              <p class="about__description">
-                身の回りの小さな不便を解消するツールを作ったり、効率化のためのスクリプトを書いたりすることから始め、
-                現在は株式会社Xincereでエンジニアとして、稼働中のプロダクトの開発に携わっています。
-                「こんなものがあったら便利だな」というアイデアを形にできる技術力を磨きながら、
-                多くの人に価値を提供できるエンジニアになることを目指しています。
-              </p>
-              <!-- 基本情報リスト -->
-              <div class="about__info">
-                <div class="about__info-item">
-                  <span class="about__info-label">所在地:</span>
-                  <span class="about__info-value">東京都</span>
-                </div>
-                <div class="about__info-item">
-                  <span class="about__info-label">趣味:</span>
-                  <span class="about__info-value"
-                    >ピアノ、バスケ、食べ放題</span
-                  >
-                </div>
-                <div class="about__info-item">
-                  <span class="about__info-label">資格:</span>
-                  <span class="about__info-value"
-                    >基本情報技術者試験 合格, AWS CLF取得</span
-                  >
-                </div>
-              </div>
-            </div>
-            <!-- 右側：統計情報カード -->
-            <div class="about__stats">
-              <!-- 技術スタック -->
-              <div class="stat">
-                <span class="stat__number">6つ</span>
-                <span class="stat__label">技術スタック</span>
-              </div>
-              <!-- GitHub活動 -->
-              <div class="stat">
-                <span class="stat__number">350+</span>
-                <span class="stat__label">コントリビューション数</span>
-              </div>
-              <!-- 実務経験 -->
-              <div class="stat">
-                <span class="stat__number">2年</span>
-                <span class="stat__label">実務経験（インフラ運用 → Web開発）</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<section class="scroll" id="career" aria-label="経歴">
+  <div class="stage">
+    <div class="track">
+      <h2>来し方</h2>
+      <article><time>二〇一七年 ― 二〇二一年</time><h3>東京工科大学</h3><p>コンピュータサイエンス学部を卒業。<br>HTML、CSS、Javaの基礎に触れる。</p></article>
+      <article><time>二〇二二年七月 ― 二〇二三年九月</time><h3>株式会社リバークレイン</h3><p>ECサイトのデータを日本語から英語へ翻訳。<br>メディア記事の制作とSNS運用を担い、<br>GASで作業の自動化にも取り組む。</p></article>
+      <article><time>二〇二四年四月 ― 二〇二五年一月</time><h3>RUNTEQ</h3><p>プログラミングスクールで、<br>RubyとRailsを体系的に学ぶ。</p></article>
+      <article><time>二〇二四年六月 ― 二〇二五年九月</time><h3>株式会社エクステック</h3><p>車両運動性能の実験を担当。<br>AWSツールの運用保守と、<br>DX化に向けたツール開発も行う。</p></article>
+      <article><time>二〇二四年九月 ― 二〇二六年九月</time><h3>京都情報大学院大学</h3><p>働きながら人工知能を専攻し、修了。<br>専門用語辞書を使って、<br>多言語翻訳の精度を高める手法を研究する。</p></article>
+      <article><time>二〇二五年十月 ― 現在</time><h3>株式会社Xincere</h3><p>Webエンジニアとして勤務。<br>バックエンドを中心に、RailsからNext.jsと<br>TypeScriptへの移行などを担当。</p></article>
+    </div>
+    <svg class="boat" viewBox="0 0 150 70" aria-hidden="true" fill="none" stroke="#0e1011" stroke-linecap="round"><path d="M8 44c20 13 104 15 134-5-8 17-26 22-66 22S18 57 8 44z" fill="#0e1011" stroke="none"/><path d="M58 47c2-13 28-15 34-1" stroke-width="3.5"/><path d="M112 44c-1-10 0-17 3-22" stroke-width="5"/><circle cx="116" cy="17" r="3.6" fill="#0e1011" stroke="none"/><path d="M106 17l10-7 11 6z" fill="#0e1011" stroke="none"/><path d="M124 6l12 60" stroke-width="1.6"/></svg>
+  </div>
+</section>
 
-      <!-- ===== プログラミング歴・スキルセクション ===== -->
-      <section id="skills" class="skills">
-        <!-- 落款（朱印） -->
-        <svg class="seal" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-          <filter id="seal-rough-2"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
-          <rect x="8" y="8" width="84" height="84" rx="5" fill="#b3402c" filter="url(#seal-rough-2)"/>
-          <text class="seal__char" x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="60" fill="#faf7f0">陳</text>
-        </svg>
-        <div class="container">
-          <!-- セクションヘッダー -->
-          <div class="section__header">
-            <h2 class="section__title">プログラミング歴・スキル</h2>
-            <p class="section__subtitle">Programming Skills</p>
-          </div>
-          <div class="skills__content">
-            <!-- 左側：プログラミング歴のタイムライン -->
-            <div class="skills__timeline">
-              <h3 class="skills__heading">プログラミング歴</h3>
-              <div class="timeline">
-                <!-- 2021年の学習開始 -->
-                <div class="timeline__item">
-                  <div class="timeline__date">- 2021年</div>
-                  <div class="timeline__content">
-                    <h4>プログラミング学習開始</h4>
-                    <p>大学にてHTML、CSS、Javaの基礎を勉強</p>
-                  </div>
-                </div>
-                <!-- プログラミングスクール -->
-                <div class="timeline__item">
-                  <div class="timeline__date">2024年 4月 - 2025年 1月</div>
-                  <div class="timeline__content">
-                    <h4>プログラミングスクール「RUNTEQ」</h4>
-                    <p>Ruby, Railsそのほか体系的な勉強</p>
-                  </div>
-                </div>
-                <!-- 大学院（AI専攻） -->
-                <div class="timeline__item">
-                  <div class="timeline__date">2024年 9月 - 2026年 9月</div>
-                  <div class="timeline__content">
-                    <h4>大学院で人工知能を専攻</h4>
-                    <p>修了研究で、専門用語辞書による多言語翻訳の精度向上に取り組む</p>
-                  </div>
-                </div>
-                <!-- 個人開発 -->
-                <div class="timeline__item">
-                  <div class="timeline__date">2025年 1月</div>
-                  <div class="timeline__content">
-                    <h4>個人開発「Otter Bank」をリリース</h4>
-                    <a
-                      href="https://otter-bank.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Otter Bank</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- 右側：技術スキル -->
-            <div class="skills__tech">
-              <h3 class="skills__heading">技術スキル</h3>
-              
-              <!-- 使用言語セクション -->
-              <div class="skill-category">
-                <h4 class="skill-category__title">使用言語</h4>
-                <div class="skill-tags">
-                  <span class="skill-tag skill-tag--core">TypeScript</span>
-                  <span class="skill-tag skill-tag--core">Ruby</span>
-                  <span class="skill-tag skill-tag--core">JavaScript</span>
-                  <span class="skill-tag skill-tag--core">HTML/CSS</span>
-                </div>
-              </div>
+<section class="works" id="works">
+  <h2>作品</h2>
+  <article class="work"><figure><img src="assets/images/works/elder-battle.webp" width="1280" height="720" loading="lazy" alt="ELDER SPIREの戦闘画面。ドット絵の戦士と敵が向かい合い、手札が並ぶ"></figure><div class="txt"><h3>ELDER SPIRE</h3><p>クトゥルフ神話を題材にした、デッキ構築型のローグライクゲーム。ドット絵も効果音も、外部の素材を使わずコードだけで描いています。</p><p class="tech">JavaScript、React 19、Vite</p><p><a href="https://elder-spire.vercel.app">遊んでみる</a>　<a href="https://github.com/jinxin4869/elder-spire">コードを見る</a></p></div></article>
+  <article class="work"><figure><img src="assets/images/works/otter.webp" width="1440" height="900" loading="lazy" alt="Otter Bankのトップ画面。タブレットを持つカワウソのイラスト"></figure><div class="txt"><h3>Otter Bank</h3><p>カワウソと一緒に続ける家計簿。支出に応じてカワウソが反応し、貯金の目標や実績バッジが続ける後押しをします。</p><p class="tech">Next.js、TypeScript、Ruby on Rails、PostgreSQL</p><p><a href="https://otter-bank.vercel.app">使ってみる</a>　<a href="https://github.com/jinxin4869/Otter_Bank">コードを見る</a></p></div></article>
+  <article class="work"><figure class="trio"><img src="assets/images/works/dashimaki_tamago.webp" loading="lazy" alt="出し巻き玉子"><img src="assets/images/works/agedashi_tofu.webp" loading="lazy" alt="揚げ出し豆腐"><img src="assets/images/works/chawanmushi.webp" loading="lazy" alt="茶碗蒸し"></figure><div class="txt"><h3>多言語注文システム</h3><p>大学院の修了研究で開発した、テーブルのQRコードから日本語・英語・中国語で注文できるアプリ。専門用語辞書を使った翻訳と、使わない翻訳を切り替えて比べられます。</p><p class="tech">React Native、Expo、Firebase、DeepL</p><p><a href="https://github.com/jinxin4869/order_app">コードを見る</a></p></div></article>
+  <article class="work"><figure><img src="assets/images/works/git.webp" width="1440" height="900" loading="lazy" alt="Git Learning Appの演習画面。ターミナルとコミットグラフが並ぶ"></figure><div class="txt"><h3>Git Learning App</h3><p>ブラウザの中でGitを練習できる教材。165の演習で、基本操作からコンフリクトの解消、誤操作の復旧まで試せます。制作は、すべてAIツールで行いました。</p><p class="tech">Next.js、TypeScript、Vitest、Playwright</p><p><a href="https://git-study-app.vercel.app">練習してみる</a>　<a href="https://github.com/jinxin4869/git_study_app">コードを見る</a></p></div></article>
+</section>
 
-              <!-- フレームワークセクション -->
-              <div class="skill-category">
-                <h4 class="skill-category__title">フレームワーク</h4>
-                <div class="skill-tags">
-                  <span class="skill-tag skill-tag--framework">Next.js (フロントエンド)</span>
-                  <span class="skill-tag skill-tag--framework">Ruby on Rails (バックエンド)</span>
-                </div>
-              </div>
+<section class="study" id="study">
+  <h2>研究</h2>
+  <p class="find">専門用語辞書を使った翻訳は、使わない翻訳より高い評価を得た。</p>
+  <div><p>大学院の修了研究では、専門用語辞書をDeepL APIと組み合わせた翻訳システムを開発しました。外国人観光客がレストランで注文する場面を想定し、参加者に翻訳結果を比べてもらった結果です。</p><p><a href="https://github.com/jinxin4869/order_app">研究で作った多言語注文システムを見る</a></p></div>
+</section>
 
-              <!-- その他ツール -->
-              <div class="skill-category">
-                <h4 class="skill-category__title">ツール・その他</h4>
-                <div class="skill-tags">
-                  <span class="skill-tag skill-tag--tool">Git/GitHub</span>
-                  <span class="skill-tag skill-tag--tool">Docker</span>
-                  <span class="skill-tag skill-tag--tool">AWS（前職で運用経験）</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<section class="about" id="about">
+  <h2>人となり</h2>
+  <p class="say">身の回りの小さな不便を解消するツールや、効率化のためのスクリプトを書くことから始めました。「こんなものがあったら便利だな」というアイデアを形にできる技術力を磨きながら、多くの人に価値を届けられるエンジニアを目指しています。</p>
+  <dl><div><dt>技術</dt><dd>TypeScript、JavaScript、Ruby、HTML/CSS、Next.js、Ruby on Rails、Docker、AWS、Git</dd></div><div><dt>言語</dt><dd>中国語　母語</dd><dd>日本語　JLPT N1</dd><dd>英語　日常会話、TOEIC 845点（2024年）<br>業務で英訳のチェックを担当</dd></div><div><dt>資格</dt><dd>日本語能力試験（JLPT）N1</dd><dd>AWS Certified AI Practitioner（AIF）</dd><dd>AWS Certified Cloud Practitioner（CLF）</dd><dd>基本情報技術者試験</dd></div><div><dt>趣味</dt><dd>ピアノ、バスケ、食べ放題</dd></div><div><dt>所在地</dt><dd>東京都</dd></div></dl>
+</section>
 
-      <!-- ===== 経歴セクション ===== -->
-      <section id="experience" class="experience">
-        <!-- 落款（朱印） -->
-        <svg class="seal" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-          <filter id="seal-rough-3"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="14" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
-          <rect x="8" y="8" width="84" height="84" rx="5" fill="#b3402c" filter="url(#seal-rough-3)"/>
-          <text class="seal__char" x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="60" fill="#faf7f0">陳</text>
-        </svg>
-        <div class="container">
-          <!-- セクションヘッダー -->
-          <div class="section__header">
-            <h2 class="section__title">経歴</h2>
-            <p class="section__subtitle">Experience & Education</p>
-          </div>
-          <div class="experience__content">
-            <!-- 左側：職歴 -->
-            <div class="experience__section">
-              <h3 class="experience__heading">職歴</h3>
-              <div class="experience__timeline">
-                <div class="experience__item">
-                  <div class="experience__period">2025年10月 - 現在</div>
-                  <div class="experience__details">
-                    <h4 class="experience__title">Webエンジニア</h4>
-                    <p class="experience__company">株式会社Xincere</p>
-                    <!-- 業務内容リスト -->
-                    <ul class="experience__duties">
-                      <li>稼働中のRuby on Railsプロダクトを、Next.js + TypeScript構成へ移行するプロジェクトに参画</li>
-                      <li>レガシーシステムのモダナイゼーションを担当</li>
-                    </ul>
-                  </div>
-                </div>
-                <div class="experience__item">
-                  <div class="experience__period">2024年6月 - 2025年9月</div>
-                  <div class="experience__details">
-                    <h4 class="experience__title">車両運動性能実験</h4>
-                    <p class="experience__company">株式会社エクステック</p>
-                    <!-- 業務内容リスト -->
-                    <ul class="experience__duties">
-                      <li>ICC評価実験</li>
-                      <li>カメラ台上評価実験</li>
-                      <li>AWSツール運用保守</li>
-                      <li>DX化に向けたツール開発</li>
-                    </ul>
-                  </div>
-                </div>
-                <div class="experience__item">
-                  <div class="experience__period">2022年7月 - 2023年9月</div>
-                  <div class="experience__details">
-                    <h4 class="experience__title">
-                      ECサイトデータ翻訳、メディア記事制作
-                    </h4>
-                    <p class="experience__company">株式会社リバークレイン</p>
-                    <!-- 業務内容リスト -->
-                    <ul class="experience__duties">
-                      <li>WordPressを使用したメディア記事作成</li>
-                      <li>SNS運用(Facebook, Instagram, Pinterest)</li>
-                      <li>Gas関数を使用した自動化フロー作成</li>
-                      <li>データ翻訳(日→英)</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- 右側：学歴 -->
-            <div class="experience__section">
-              <h3 class="experience__heading">学歴</h3>
-              <div class="experience__timeline">
-                <!-- 大学院 -->
-                <div class="experience__item">
-                  <div class="experience__period">2024年9月 - 2026年9月</div>
-                  <div class="experience__details">
-                    <h4 class="experience__title">
-                      京都情報大学院大学 応用情報技術研究科 修了
-                    </h4>
-                    <p class="experience__company">
-                      情報技術修士（専門職）／人工知能専攻
-                    </p>
-                    <ul class="experience__duties">
-                      <li>
-                        修了研究：外国人観光客向け多言語対応レストラン注文システムにおける、専門用語辞書を用いた翻訳精度向上手法の研究
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-                <!-- 大学卒業 -->
-                <div class="experience__item">
-                  <div class="experience__period">2017年 - 2021年</div>
-                  <div class="experience__details">
-                    <h4 class="experience__title">
-                      東京工科大学 コンピュータサイエンス学部 卒業
-                    </h4>
-                    <p class="experience__company">
-                      コンピュータサイエンス学科
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<section class="next" id="next">
+  <h2>これから</h2>
+  <div><p class="find">使う人の体験と、それを支える現場の運用。その両方を考えたい。</p>
+  <p>バックエンドの経験を活かしながら、利用者の課題を整理する段階から、設計、実装、リリース後の改善まで関わりたいと考えています。特に、利用者が直接使うサービスに関心があります。設計の理由を説明しながら、チームで改善を進められるエンジニアを目指しています。</p></div>
+</section>
+</main>
 
-      <!-- ===== お問い合わせセクション ===== -->
-      <section id="contact" class="contact">
-        <!-- 落款（朱印） -->
-        <svg class="seal" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-          <filter id="seal-rough-4"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
-          <rect x="8" y="8" width="84" height="84" rx="5" fill="#b3402c" filter="url(#seal-rough-4)"/>
-          <text class="seal__char" x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="60" fill="#faf7f0">陳</text>
-        </svg>
-        <div class="container">
-          <!-- セクションヘッダー -->
-          <div class="section__header">
-            <h2 class="section__title">お問い合わせ</h2>
-            <p class="section__subtitle">Contact Me</p>
-          </div>
-          <div class="contact__content">
-            <!-- 左側：連絡先情報 -->
-            <div class="contact__info">
-              <h3 class="contact__heading">お気軽にご連絡ください</h3>
-              <!-- 説明文 -->
-              <p class="contact__description">
-                私の人なりや話を聞いてみたい方は、
-                お気軽にご連絡ください。
-              </p>
-              <!-- 連絡先詳細情報 -->
-              <div class="contact__details">
-                <!-- メールアドレス -->
-                <div class="contact__detail">
-                  <span class="contact__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>
-                  </span>
-                  <div class="contact__detail-info">
-                    <h4>メール</h4>
-                    <p><a href="mailto:jinxin10244869@gmail.com">jinxin10244869@gmail.com</a></p>
-                  </div>
-                </div>
-                <!-- 対応時間 -->
-                <div class="contact__detail">
-                  <span class="contact__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-                  </span>
-                  <div class="contact__detail-info">
-                    <h4>対応時間</h4>
-                    <p>平日 18:00~</p>
-                    <p>土日 Anytime</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- 右側：お問い合わせフォーム -->
-            <form class="contact__form" id="contact-form">
-              <!-- 名前入力欄 -->
-              <div class="form__group">
-                <label for="name" class="form__label">お名前 *</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  class="form__input"
-                  required
-                />
-              </div>
-              <!-- メールアドレス入力欄 -->
-              <div class="form__group">
-                <label for="email" class="form__label">メールアドレス *</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  class="form__input"
-                  required
-                />
-              </div>
-              <!-- 件名入力欄 -->
-              <div class="form__group">
-                <label for="subject" class="form__label">件名 *</label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  class="form__input"
-                  required
-                />
-              </div>
-              <!-- メッセージ入力欄 -->
-              <div class="form__group">
-                <label for="message" class="form__label">メッセージ *</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  class="form__textarea"
-                  rows="5"
-                  required
-                ></textarea>
-              </div>
-              <!-- 送信ボタン -->
-              <button type="submit" class="btn btn--primary btn--full">
-                メールアプリで送信する
-              </button>
-              <!-- 静的サイトのためサーバー送信はせず、入力内容を差し込んだメールを開く -->
-              <p class="form__note">
-                ボタンを押すと、入力内容が入ったメール作成画面が開きます。
-              </p>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
+<section class="end" id="contact">
+  <h2>お気軽に<br>ご連絡ください</h2>
+  <a class="mail" href="mailto:jinxin10244869@gmail.com">jinxin10244869@gmail.com</a>
+  <p>平日は18時以降、土日はいつでも対応しています。</p>
+  <footer><a href="https://github.com/jinxin4869">GitHub</a><span>© 2026 Jinxin Chen</span></footer>
+</section>
 
-    <!-- ===== フッター ===== -->
-    <footer class="footer">
-      <div class="container">
-        <div class="footer__content">
-          <!-- コピーライト表示 -->
-          <p class="footer__text">
-            &copy; <span id="footer-year">2026</span> Jinxin Chen. All rights reserved.
-          </p>
-          <!-- フッターリンク -->
-          <div class="footer__links">
-            <a
-              href="https://github.com/jinxin4869"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer__link footer__github"
-            >
-              <span class="footer__github-icon"
-                ><img
-                  src="assets/images/icons8-github-50.png"
-                  alt="GitHub"
-                  width="25"
-                  height="25"
-              /></span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <!-- ===== スクロールトップボタン ===== -->
-    <!-- ページ下部でスクロール時に表示される「トップに戻る」ボタン -->
-    <button type="button" class="scroll-top" id="scroll-top" aria-label="ページの先頭へ戻る">
-      <svg class="scroll-top__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
-    </button>
-
-    <!-- ===== JavaScriptファイルの読み込み ===== -->
-    <!-- インタラクティブな機能を提供するメインJavaScriptファイル -->
-    <script src="js/script.js"></script>
-
-    <!-- three.js を CDN から ES モジュールとして読み込む（バンドラー不要） -->
-    <!-- integrity：CDN 側で改ざんされたファイルは読み込まない（バージョンを上げたらハッシュも更新する） -->
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-        },
-        "integrity": {
-          "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js": "sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ"
-        }
-      }
-    </script>
-    <!-- ヒーロー背景の水墨インク表現（フェーズ1〜2の最小スパイク） -->
-    <script type="module" src="js/ink-background.js"></script>
-  </body>
+</body>
 </html>
